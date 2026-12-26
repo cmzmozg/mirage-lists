@@ -1,0 +1,195 @@
+{
+  "files": {
+    "ai_all.list": {
+      "bytes": 5349,
+      "entries": 279,
+      "sha256": "2b1b53b620646c44688a57a5682a52aba8b87f2f30cc0d7cd9be993353e1290e"
+    },
+    "anthropic.list": {
+      "bytes": 470,
+      "entries": 26,
+      "sha256": "fab60260f41e8a78a489aa1d0a4189bdbdb4457d3898a5b071a23cdd041af5b0"
+    },
+    "anthropic.net": {
+      "bytes": 47,
+      "entries": 3,
+      "sha256": "b5b390d6739a4f65d465b782917e85df9017f52b352a9442124bcd7affb6bf8c"
+    },
+    "anthropic.shared": {
+      "bytes": 107,
+      "entries": 4,
+      "sha256": "1642666b21a2a00dc72ccd6c326ee6190d784128ac1fad112aa14dc07811e91f"
+    },
+    "antigravity.list": {
+      "bytes": 1869,
+      "entries": 73,
+      "sha256": "bdd6fc500ecb2ccc4af1d357d0c0399499396c8d0741f0508ae36cdb0f2830ed"
+    },
+    "copilot.list": {
+      "bytes": 688,
+      "entries": 18,
+      "sha256": "d81be5727bed628102ab0d1be20cd38ee49759f4f50443630392d7471780c5be"
+    },
+    "geoblock.list": {
+      "bytes": 14264,
+      "entries": 953,
+      "sha256": "8e8213ecc3ddc9f2025940bc55a7cf7f87fd548660b7825054b5486303a7eee9"
+    },
+    "openai.list": {
+      "bytes": 597,
+      "entries": 28,
+      "sha256": "823c031bd7fbec7c019fc39f9346ff9c2dc7ca0c62b6c99af1553335cc68397c"
+    },
+    "openai.shared": {
+      "bytes": 385,
+      "entries": 18,
+      "sha256": "e373cae5cce7a930fe696236b056444308c7dc0ffb3b6a6b05d03d96391b7f80"
+    },
+    "perplexity.list": {
+      "bytes": 97,
+      "entries": 5,
+      "sha256": "9b0138682b39852816b727be2b8d5da558a1f1142336e1a03dbd025ed0addf62"
+    },
+    "xai.list": {
+      "bytes": 85,
+      "entries": 7,
+      "sha256": "6d1ef622ae9b483ad64443a7d39dc42726f53c391441daa001c7278a2bdfe3ee"
+    }
+  },
+  "sources": {
+    "ai_all": [
+      {
+        "count": 253,
+        "status": "ok",
+        "url": "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/category-ai-!cn.list"
+      }
+    ],
+    "anthropic": [
+      {
+        "count": 21,
+        "status": "ok",
+        "url": "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/anthropic.list"
+      },
+      {
+        "count": 18,
+        "status": "ok",
+        "url": "https://raw.githubusercontent.com/VPSDance/ai-proxy-rules/main/rules/loon/anthropic.list"
+      },
+      {
+        "count": 3,
+        "status": "ok",
+        "url": "https://raw.githubusercontent.com/RixyPow/netzapret/master/config/lists/claude.txt"
+      }
+    ],
+    "anthropic.net": [
+      {
+        "count": 3,
+        "status": "ok",
+        "url": "https://platform.claude.com/docs/en/api/ip-addresses.md"
+      }
+    ],
+    "anthropic.shared": [
+      {
+        "count": 4,
+        "status": "ok",
+        "url": "https://code.claude.com/docs/en/network-config.md"
+      }
+    ],
+    "antigravity": [
+      {
+        "count": 61,
+        "status": "ok",
+        "url": "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/google-deepmind.list"
+      },
+      {
+        "count": 62,
+        "status": "ok",
+        "url": "https://raw.githubusercontent.com/VPSDance/ai-proxy-rules/main/rules/loon/google-ai.list"
+      },
+      {
+        "count": 28,
+        "status": "ok",
+        "url": "https://raw.githubusercontent.com/itdoginfo/allow-domains/main/Services/google_ai.lst"
+      },
+      {
+        "count": 7,
+        "status": "ok",
+        "url": "https://raw.githubusercontent.com/RixyPow/netzapret/master/config/lists/antigravity.txt"
+      }
+    ],
+    "copilot": [
+      {
+        "count": 7,
+        "status": "ok",
+        "url": "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/github-copilot.list"
+      },
+      {
+        "count": 14,
+        "status": "ok",
+        "url": "https://raw.githubusercontent.com/VPSDance/ai-proxy-rules/main/rules/loon/copilot.list"
+      }
+    ],
+    "geoblock": [
+      {
+        "count": 464,
+        "status": "ok",
+        "url": "https://raw.githubusercontent.com/itdoginfo/allow-domains/main/Categories/geoblock.lst"
+      },
+      {
+        "count": 766,
+        "status": "ok",
+        "url": "https://raw.githubusercontent.com/hydraponique/roscomvpn-geosite/master/data/category-geoblock-ru"
+      }
+    ],
+    "openai": [
+      {
+        "count": 29,
+        "status": "ok",
+        "url": "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/openai.list"
+      },
+      {
+        "count": 11,
+        "status": "ok",
+        "url": "https://raw.githubusercontent.com/VPSDance/ai-proxy-rules/main/rules/loon/openai.list"
+      },
+      {
+        "count": 9,
+        "status": "ok",
+        "url": "https://raw.githubusercontent.com/RixyPow/netzapret/master/config/lists/chatgpt.txt"
+      }
+    ],
+    "openai.shared": [
+      {
+        "count": 16,
+        "status": "ok",
+        "url": "https://help.openai.com/en/articles/9247338-network-recommendations-for-chatgpt-errors-on-web-and-apps"
+      }
+    ],
+    "perplexity": [
+      {
+        "count": 5,
+        "status": "ok",
+        "url": "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/perplexity.list"
+      },
+      {
+        "count": 5,
+        "status": "ok",
+        "url": "https://raw.githubusercontent.com/VPSDance/ai-proxy-rules/main/rules/loon/perplexity.list"
+      }
+    ],
+    "xai": [
+      {
+        "count": 5,
+        "status": "ok",
+        "url": "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/xai.list"
+      },
+      {
+        "count": 7,
+        "status": "ok",
+        "url": "https://raw.githubusercontent.com/VPSDance/ai-proxy-rules/main/rules/loon/x-ai.list"
+      }
+    ]
+  },
+  "updated_at": "2026-12-26T15:09:36Z",
+  "warnings": []
+}

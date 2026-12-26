@@ -1,0 +1,64 @@
+name: Update Lists
+
+on:
+  schedule:
+    # Daily after upstream builds (MetaCubeX ~02:30 UTC, VPSDance ~02:40 UTC).
+    - cron: "17 4 * * *"
+  workflow_dispatch:
+  push:
+    branches:
+      - main
+    paths:
+      - "build_lists.py"
+      - "seeds/**"
+      - ".github/workflows/update.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  selftest:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+      - name: Run builder self-tests and verify committed lists
+        run: |
+          python3 build_lists.py --selftest
+          python3 -c '
+          import json
+          from pathlib import Path
+          import build_lists as b
+
+          for p in sorted(Path("domains").glob("*.list")) + sorted(Path("domains").glob("*.shared")):
+              lines = b.read_existing_lines(p)
+              max_c = 64 if p.suffix == ".shared" else 4096
+              b.validate_domain_set(lines, min_count=2, max_count=max_c)
+          nets = b.read_existing_lines(Path("domains/anthropic.net"))
+          assert nets and all(b.valid_anthropic_cidr(n) == n for n in nets), nets
+          json.loads(Path("domains/manifest.json").read_text(encoding="utf-8"))
+          print("All committed domain/subnet files verified")
+          '
+
+  refresh:
+    needs: selftest
+    if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+      - name: Build and validate lists from upstreams
+        run: python3 build_lists.py
+      - name: Commit and push if lists changed
+        run: |
+          if git diff --quiet -- 'domains/*.list' 'domains/*.shared' 'domains/anthropic.net'; then
+            echo "No list content changes; skipping commit."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add domains/
+          git commit -m "chore(lists): daily refresh $(date -u +%Y-%m-%d)"
+          git push origin HEAD:main
