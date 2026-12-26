@@ -26,7 +26,11 @@ from http.client import HTTPException
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent
-SEEDS_DIR = ROOT / "seeds"
+SEEDS_DIR = (
+    ROOT / "seeds"
+    if (ROOT / "seeds").is_dir()
+    else ROOT.parent / "openwrt/client/files/domains"
+)
 OUT_DIR = ROOT / "domains"
 
 METACUBEX = "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite"
@@ -271,6 +275,18 @@ def parse_anthropic_inbound_ips(md_text):
     return nets
 
 
+def prune_subdomains(domains):
+    """Drop x.example.com when example.com is already in the same set."""
+    s = set(domains)
+    out = set()
+    for d in s:
+        parts = d.split(".")
+        if any(".".join(parts[i:]) in s for i in range(1, len(parts) - 1)):
+            continue
+        out.add(d)
+    return out
+
+
 def validate_domain_set(domains, min_count=2, max_count=4096):
     cleaned = sorted({d.strip().lower() for d in domains if d.strip()})
     if not (min_count <= len(cleaned) <= max_count):
@@ -328,7 +344,7 @@ def build_all(timeout=25):
         seed_items = set(read_existing_lines(SEEDS_DIR / name))
         prev_items = set(read_existing_lines(OUT_DIR / name))
         live_items = pull(name, url, parser, required=False)
-        merged = seed_items | (live_items if live_items else prev_items)
+        merged = prune_subdomains(seed_items | (live_items if live_items else prev_items))
         validated = validate_domain_set(merged, min_count=2, max_count=64)
         write_atomic(OUT_DIR / name, validated)
 
@@ -503,10 +519,17 @@ The inbound range 160.79.104.0/23 is part of 160.79.104.0/21.
 
 
 def main():
+    global SEEDS_DIR, OUT_DIR
     ap = argparse.ArgumentParser(description="Build and validate Mirage service domain lists")
     ap.add_argument("--selftest", action="store_true")
+    ap.add_argument("--seeds", type=Path, help="directory with baseline seed files")
+    ap.add_argument("--out", type=Path, help="output directory for generated files")
     ap.add_argument("--timeout", type=float, default=25.0)
     args = ap.parse_args()
+    if args.seeds:
+        SEEDS_DIR = args.seeds
+    if args.out:
+        OUT_DIR = args.out
     if args.selftest:
         selftest()
         return 0

@@ -41,9 +41,9 @@
       "sha256": "823c031bd7fbec7c019fc39f9346ff9c2dc7ca0c62b6c99af1553335cc68397c"
     },
     "openai.shared": {
-      "bytes": 385,
-      "entries": 18,
-      "sha256": "e373cae5cce7a930fe696236b056444308c7dc0ffb3b6a6b05d03d96391b7f80"
+      "bytes": 366,
+      "entries": 17,
+      "sha256": "120368497fbfcadae5f4c55ec12607624ddd829be04c6f5e2a0eac68b176730e"
     },
     "perplexity.list": {
       "bytes": 97,
@@ -190,6 +190,6 @@
       }
     ]
   },
-  "updated_at": "2026-12-26T15:09:36Z",
+  "updated_at": "2026-12-26T15:20:17Z",
   "warnings": []
 }
