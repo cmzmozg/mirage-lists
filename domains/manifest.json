@@ -1,9 +1,9 @@
 {
   "files": {
     "ai_all.list": {
-      "bytes": 5389,
-      "entries": 281,
-      "sha256": "c6c2d3a3a2a4ecc49b6546ab67bc3dcfcb77d415640afcb5d764e2a0ddae95fa"
+      "bytes": 5510,
+      "entries": 284,
+      "sha256": "b28e22b3fb1cf13ea0ae8151a97814c3fc007184d5ba635a5bd73b85323b23cf"
     },
     "anthropic.list": {
       "bytes": 470,
@@ -21,9 +21,9 @@
       "sha256": "1642666b21a2a00dc72ccd6c326ee6190d784128ac1fad112aa14dc07811e91f"
     },
     "antigravity.list": {
-      "bytes": 1909,
-      "entries": 75,
-      "sha256": "3da2dc26ee2b46a26e9e32429da206593284b222d25bd1c8f8df075273c46cbc"
+      "bytes": 2030,
+      "entries": 78,
+      "sha256": "d8cd387e3816127a43c568511916a3a72951149b52e500743e02eb7726538015"
     },
     "copilot.list": {
       "bytes": 688,
@@ -59,7 +59,7 @@
   "sources": {
     "ai_all": [
       {
-        "count": 253,
+        "count": 255,
         "status": "ok",
         "url": "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/category-ai-!cn.list"
       }
@@ -97,12 +97,12 @@
     ],
     "antigravity": [
       {
-        "count": 61,
+        "count": 63,
         "status": "ok",
         "url": "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/google-deepmind.list"
       },
       {
-        "count": 64,
+        "count": 67,
         "status": "ok",
         "url": "https://raw.githubusercontent.com/VPSDance/ai-proxy-rules/main/rules/loon/google-ai.list"
       },
@@ -190,6 +190,6 @@
       }
     ]
   },
-  "updated_at": "2026-12-28T13:05:36Z",
+  "updated_at": "2026-12-29T12:32:45Z",
   "warnings": []
 }
