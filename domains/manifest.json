@@ -1,9 +1,9 @@
 {
   "files": {
     "ai_all.list": {
-      "bytes": 5520,
-      "entries": 285,
-      "sha256": "753cc98aabf62b3d6243b668004902399938ca32c237338577cbbcb38fdb0bea"
+      "bytes": 5533,
+      "entries": 286,
+      "sha256": "749140bf7c51482e0b0496047395b947fccb31c6889b64d69927980b2ab348ee"
     },
     "anthropic.list": {
       "bytes": 470,
@@ -59,7 +59,7 @@
   "sources": {
     "ai_all": [
       {
-        "count": 256,
+        "count": 257,
         "status": "ok",
         "url": "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/category-ai-!cn.list"
       }
@@ -190,6 +190,6 @@
       }
     ]
   },
-  "updated_at": "2026-12-30T11:52:43Z",
+  "updated_at": "2026-12-31T12:19:25Z",
   "warnings": []
 }
